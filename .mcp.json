@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "geohats": {
+      "url": "https://geohats.com/api/mcp",
+      "headers": { "Authorization": "Bearer ${env:GEOHATS_MCP_TOKEN}" }
+    }
+  }
+}

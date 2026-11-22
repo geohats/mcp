@@ -1,0 +1,47 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.geohats/mcp",
+  "title": "GEOHATS",
+  "description": "AI search visibility (GEO): find the questions AI answers without you, then publish the page.",
+  "version": "1.0.0",
+  "websiteUrl": "https://geohats.com/mcp",
+  "repository": {
+    "url": "https://github.com/geohats/mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://geohats.com/web-app-manifest-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://geohats.com/web-app-manifest-192x192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://geohats.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "GEOHATS MCP token, sent as a bearer token. Create one in the GEOHATS dashboard under Setup > Connections > Coding agent (paid license).",
+          "value": "Bearer {geohats_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "geohats_token": {
+              "description": "Your GEOHATS MCP token: gh_mcp_ followed by 40 hex characters. Scope read, draft or publish.",
+              "placeholder": "gh_mcp_...",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

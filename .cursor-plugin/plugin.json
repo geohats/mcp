@@ -1,0 +1,25 @@
+{
+  "name": "geohats",
+  "displayName": "GEOHATS",
+  "version": "1.0.0",
+  "description": "AI visibility (GEO) for coding agents: see the buyer questions ChatGPT, Claude, Perplexity, Gemini and Grok answer without you, then write, save and publish the page. Needs a GEOHATS token in GEOHATS_MCP_TOKEN.",
+  "author": {
+    "name": "GEOHATS"
+  },
+  "homepage": "https://geohats.com/mcp",
+  "repository": "https://github.com/geohats/mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "ai-visibility",
+    "geo",
+    "generative-engine-optimization",
+    "answer-engine-optimization",
+    "ai-search",
+    "seo",
+    "chatgpt",
+    "perplexity",
+    "wordpress"
+  ],
+  "logo": "assets/logo.png"
+}
