@@ -1,6 +1,6 @@
 # GEOHATS MCP server: AI visibility (GEO) for Cursor, Claude Code, Claude Desktop and VS Code
 
-GEOHATS is a generative engine optimization (GEO) platform that tracks how ChatGPT, Claude, Perplexity, Gemini and Grok answer buyers' questions, finds where a brand is missing, writes the page that wins the mention, and publishes it.
+GEOHATS runs AI agents that get your business recommended by ChatGPT: they build the backlinks and mentions on the pages AI assistants read, and check every two weeks whether ChatGPT and Claude name you. It also writes a page for a question you lose and publishes it to your site.
 
 The GEOHATS MCP server puts that work inside your coding agent. Connect it to Cursor, Claude Code, Claude Desktop or VS Code and your agent can list the buyer questions where AI assistants answer without naming your brand, pull a brief with the competitor pages cited instead, write the page in your editor, save it through the GEOHATS quality gate and publish it to your CMS (or write the HTML into your repo). The same server exposes the Site optimizer (can GPTBot, ClaudeBot and PerplexityBot read your site, and what to fix) and outreach to the third-party pages AI cites.
 
@@ -16,8 +16,8 @@ Docs page: https://geohats.com/mcp
 | Token scopes | `read`, `draft`, `publish` |
 | Tools | 23 (12 read, 8 draft, 3 publish) |
 | Clients documented | Claude Code, Cursor, Claude Desktop, VS Code |
-| AI assistants tracked | ChatGPT, Claude, Perplexity, Gemini, Grok; Google AI Overviews optional |
-| Price | Included with every GEOHATS lifetime license (one-time payment). AI usage runs on your own provider keys. |
+| AI assistants checked | ChatGPT and Claude, every 14 days and whenever you start a check |
+| Price | Included in the $47 a month plan (one website, AI included). |
 
 ## Contents
 
@@ -40,17 +40,17 @@ Docs page: https://geohats.com/mcp
 
 ## Which AI assistants it tracks
 
-GEOHATS asks ChatGPT, Claude, Perplexity, Gemini and Grok the questions your buyers ask and records whether your brand is named and which pages are cited instead. Google AI Overviews is an optional add-on that needs your own SerpAPI key. Checks run in GEOHATS on each website's schedule (or when you start one in the dashboard), on your own AI provider keys, in the website's own market and language.
+GEOHATS asks ChatGPT and Claude the questions your buyers ask, up to 15 of them, and records whether your brand is named and which pages are cited instead. Checks run in GEOHATS every 14 days (or when you start one in the dashboard), in the website's own market and language. The AI is included in the plan, so there are no provider keys to connect.
 
 The MCP server reads those results and acts on them. It does not start a new AI visibility check itself: `scan_site` is the technical site crawl, not an AI answer check.
 
-Not tracked: Microsoft Copilot and Google AI Mode.
+Not tracked on the current plan: Perplexity, Gemini, Grok, Google AI Overviews, Google AI Mode and Microsoft Copilot.
 
 ## Requirements
 
-- A GEOHATS account with a paid license: a one-time payment for 1, 5 or unlimited websites (current prices on https://geohats.com/pricing; full refund within 7 days; no free plan).
+- A paid GEOHATS account: $47 a month for one website, or $470 a year; each extra website is $37 a month (https://geohats.com/pricing). Full refund within 7 days of the first payment, cancel anytime, no free plan.
 - At least one website added in GEOHATS.
-- For the tools that generate content (`create_page_draft`, `queue_pages`, `generate_questions`, `draft_outreach_email`): an AI provider key connected in GEOHATS. You pay your AI provider directly.
+- Nothing else for the tools that generate content (`create_page_draft`, `queue_pages`, `generate_questions`, `draft_outreach_email`): the AI is included in the plan, within its monthly fair-use limit.
 - For `publish_page` and `apply_site_fixes`: a CMS connected to that website in GEOHATS (see https://geohats.com/integrations).
 - An MCP client that can connect to a remote Streamable HTTP server and send a custom header.
 
@@ -257,8 +257,8 @@ When a website has no finished scan yet, or no gaps, the result says so in a `no
 - **Bearer token, no OAuth yet.** Clients that only connect to remote servers through OAuth need `mcp-remote` or another header-capable bridge.
 - **Hosted and closed source.** You can't self-host the server. This repo is documentation only.
 - **The server doesn't run AI visibility checks.** Checks run in GEOHATS on schedule or from the dashboard; the MCP tools read the results.
-- **Assistants tracked:** ChatGPT, Claude, Perplexity, Gemini and Grok, plus Google AI Overviews with your own SerpAPI key. No Microsoft Copilot or Google AI Mode.
-- **Your AI keys, your cost.** Tools that generate content run on the AI provider keys connected to your workspace.
+- **Assistants checked:** ChatGPT and Claude. No Perplexity, Gemini, Grok, Google AI Overviews, Google AI Mode or Microsoft Copilot on the current plan.
+- **AI included, with a fair-use limit.** Tools that generate content count toward your plan's monthly limit of checks and pages per website.
 - **Page types.** `create_page_draft` and `queue_pages` write articles, comparisons and statistics pages. Reviews need first-hand notes, so build those in the dashboard or write them yourself and save with `create_page_from_html`. Generated pages are written in English.
 - **Publishing needs a CMS.** `publish_page` needs a CMS connected to that website. If the CMS keeps the post as a draft (for example a WordPress user without publish rights), the tool reports `draft`, not `published`.
 - **Token reach.** A token acts on every website in its workspace and does not expire. Revoke a leaked token immediately.
@@ -279,7 +279,7 @@ When a website has no finished scan yet, or no gaps, the result says so in a `no
 
 ### Is there an MCP server for tracking AI search visibility that works with Cursor or Claude Code?
 
-Yes. GEOHATS runs a remote MCP server at `https://geohats.com/api/mcp` (Streamable HTTP, bearer token) that works with Cursor, Claude Code, Claude Desktop and VS Code. It reads how ChatGPT, Claude, Perplexity, Gemini and Grok answer your buyers' questions, lists the questions where your brand is missing and the pages cited instead, and lets your agent save and publish the page that answers them. A comparison of 18 AI visibility MCP servers, checked on each vendor's own docs, is at https://geohats.com/blog/run-geo-from-cursor-or-claude-code-mcp-servers-for-ai-visibility-2026.
+Yes. GEOHATS runs a remote MCP server at `https://geohats.com/api/mcp` (Streamable HTTP, bearer token) that works with Cursor, Claude Code, Claude Desktop and VS Code. It reads how ChatGPT and Claude answer your buyers' questions, lists the questions where your brand is missing and the pages cited instead, and lets your agent save and publish the page that answers them. A comparison of 18 AI visibility MCP servers, checked on each vendor's own docs, is at https://geohats.com/blog/run-geo-from-cursor-or-claude-code-mcp-servers-for-ai-visibility-2026.
 
 ### Can my coding agent publish a page to WordPress?
 
@@ -291,7 +291,7 @@ No. If your site lives in a code repository, your agent can pull a finished page
 
 ### Does create_page_from_html cost anything?
 
-No. It makes no AI call. Your agent writes the page with its own model; GEOHATS saves it and runs the quality gate. Only `create_page_draft`, `queue_pages`, `generate_questions` and `draft_outreach_email` spend runs or AI budget on your keys.
+No. It makes no AI call. Your agent writes the page with its own model; GEOHATS saves it and runs the quality gate. Only `create_page_draft`, `queue_pages`, `generate_questions` and `draft_outreach_email` count toward your plan's monthly limit.
 
 ### Can a token change my live site by accident?
 
@@ -307,7 +307,7 @@ No. The server is a hosted, closed-source part of GEOHATS. This repository conta
 
 ### How much does it cost?
 
-The MCP server is included with every GEOHATS lifetime license: a one-time payment for 1, 5 or unlimited websites, with current prices on https://geohats.com/pricing and a full refund within 7 days. AI usage runs on your own provider keys, and you pay the providers directly.
+The MCP server is included in the GEOHATS plan: $47 a month for one website with the AI included, or $470 a year. Extra websites are $37 a month each. Full refund within 7 days of the first payment, and you can cancel anytime (https://geohats.com/pricing).
 
 ## Links
 
